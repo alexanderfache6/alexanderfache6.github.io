@@ -1,0 +1,402 @@
+---
+// Shared section used by Research, Industry, and any future carousel page:
+// a title, a subtext line, then a carousel of text/image slides.
+import { Image, getImage } from "astro:assets";
+import { REFERENCES, type CarouselSlide } from "../data";
+
+interface Props {
+  id: string; // anchor id, e.g. "research" (matches the nav link)
+  title: string;
+  subtext: string;
+  slides: CarouselSlide[];
+}
+const { id, title, subtext, slides: slideData } = Astro.props;
+
+// Images referenced by a slide's "image" field live in src/assets/
+// (subfolders are fine, e.g. src/assets/projects/ccdc.png).
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.{png,jpg,jpeg,webp,avif}",
+  { eager: true },
+);
+// Accepts "poster.png", "/projects/ccdc.png", "projects/ccdc.png" or
+// "src/assets/projects/ccdc.png" (all relative to src/assets/). If the exact
+// path isn't found, falls back to matching just the file name.
+const findImage = (path: string) => {
+  const clean = path.replace(/^\/?(src\/)?(assets\/)?/, "");
+  const exact = images["../assets/" + clean];
+  if (exact) return exact.default;
+  const name = clean.split("/").pop();
+  const match = Object.entries(images).find(([key]) =>
+    key.endsWith("/" + name),
+  );
+  return match?.[1].default;
+};
+
+// Skip image slides whose file is missing so the build never breaks.
+// Citations: {key} markers in bullets (keys come from REFERENCES in data.ts)
+// become numbers 1, 2, 3... in order of first appearance on each slide.
+type Part = { text: string } | { num: number };
+const buildCitations = (slide: CarouselSlide) => {
+  const keys: string[] = [];
+  const numberOf = (key: string) => {
+    if (!keys.includes(key)) keys.push(key);
+    return keys.indexOf(key) + 1;
+  };
+  const bullets = slide.type === "image" ? [] : slide.bullets;
+  const bulletParts: Part[][] = bullets.map((bullet) =>
+    // split() with a capture group: even pieces are text, odd pieces are keys.
+    bullet
+      .split(/\{([A-Za-z0-9_]+)\}/)
+      .map((piece, i): Part =>
+        i % 2 === 0 ? { text: piece } : { num: numberOf(piece) },
+      ),
+  );
+  (slide.cites ?? []).forEach(numberOf);
+  const refs = keys.map((key, i) => {
+    const ref = REFERENCES[key];
+    if (!ref) console.warn(`[carousel] unknown reference key: ${key}`);
+    return { num: i + 1, text: ref?.text ?? key, url: ref?.url };
+  });
+  return { bulletParts, refs };
+};
+
+const slides = (
+  await Promise.all(
+    slideData.map(async (slide) => {
+      const imagePath =
+        slide.type === "image" || slide.type === "project"
+          ? slide.image
+          : undefined;
+      const img = imagePath ? findImage(imagePath) : undefined;
+      // Large version used by the expanded (click) view.
+      const full = img
+        ? (await getImage({ src: img, width: 2400, format: "webp" })).src
+        : undefined;
+      return { slide, img, full, ...buildCitations(slide) };
+    }),
+  )
+).filter(({ slide, img }) => slide.type !== "image" || img);
+const slideCount = slides.length;
+---
+
+<section
+  id={id}
+  data-carousel-section
+  class="snap-section relative flex flex-col overflow-hidden px-5 pt-24 pb-8 sm:px-8"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <h2 class="text-5xl font-black text-accent sm:text-6xl">
+      {title}
+    </h2>
+    <p class="mt-3 max-w-xl text-base leading-relaxed text-black/70">
+      {subtext}
+    </p>
+  </div>
+
+  <!-- Carousel: full-bleed track, each slide is 2/3 of the page width -->
+  <div class="-mx-5 mt-3 flex flex-col sm:-mx-8">
+    <div
+      data-track
+      tabindex="0"
+      aria-label={`${title} carousel`}
+      class="relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-[16.667vw] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {slides.map(({ slide, img, full, bulletParts, refs }, i) => (
+        <div
+          data-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slideCount}`}
+          class="group/slide flex h-[52vh] min-h-[18rem] w-[66.667vw] shrink-0 cursor-pointer snap-center flex-col overflow-hidden rounded-lg bg-card p-6 opacity-50 shadow-md transition-opacity duration-300 data-[active=true]:cursor-default data-[active=true]:opacity-100 md:h-[calc(100dvh-19rem)] md:p-8"
+        >
+          {slide.type !== "project" && slide.title && (
+            <h3 class="mb-4 text-xl font-black text-black/80">{slide.title}</h3>
+          )}
+
+          {slide.type === "text" && (
+            <ul class="flex-1 space-y-5">
+              {bulletParts.map((parts) => (
+                <li class="flex items-start gap-3 text-base font-bold text-black/80">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black"
+                  ></span>
+                  <span class="min-h-6">{parts.map((p) =>
+                      "num" in p ? (
+                        <sup class="ml-0.5 text-xs font-black text-accent-dark">{p.num}</sup>
+                      ) : (
+                        p.text
+                      ),
+                    )}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {slide.type === "project" && (
+            <div class="flex min-h-0 flex-1 flex-col gap-4">
+              <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-6 md:grid-cols-2 md:grid-rows-none">
+                <!-- Left half: title, optional link, bullets -->
+                <div class="min-h-0 overflow-y-auto">
+                  <h3 class="text-2xl font-black text-black/80">
+                    {slide.title}
+                  </h3>
+                  {slide.link && (
+                    <a
+                      href={slide.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pointer-events-none mt-1 inline-block text-sm font-bold text-accent-dark underline group-data-[active=true]/slide:pointer-events-auto"
+                    >
+                      {slide.linkText ||
+                        slide.link.replace(/^https?:\/\/(www\.)?/, "")}{" "}
+                      ↗
+                    </a>
+                  )}
+                  <ul class="mt-4 space-y-3">
+                    {bulletParts.map((parts) => (
+                      <li class="flex items-start gap-3 text-base font-bold text-black/80">
+                        <span
+                          aria-hidden="true"
+                          class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black"
+                        />
+                        <span class="min-h-6">{parts.map((p) =>
+                      "num" in p ? (
+                        <sup class="ml-0.5 text-xs font-black text-accent-dark">{p.num}</sup>
+                      ) : (
+                        p.text
+                      ),
+                    )}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Right half: image -->
+                <div class="h-36 md:h-auto">
+                  {img ? (
+                    <button
+                      type="button"
+                      data-expand
+                      data-full={full}
+                      data-alt={slide.title || `${title} image`}
+                      aria-label="Expand image"
+                      class="group/img relative block h-full w-full cursor-zoom-in"
+                    >
+                      <Image
+                        src={img}
+                        alt={slide.title || `${title} image`}
+                        widths={[800, 1200, 1600]}
+                        sizes="33vw"
+                        class="h-full w-full object-contain"
+                      />
+                      <span
+                        aria-hidden="true"
+                        class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/75 px-4 py-1.5 text-sm font-bold text-white opacity-0 transition-opacity group-data-[active=true]/slide:group-hover/img:opacity-100"
+                      >
+                        Click to expand
+                      </span>
+                    </button>
+                  ) : (
+                    <div class="h-full w-full rounded-lg bg-black/5" />
+                  )}
+                </div>
+              </div>
+
+              <!-- Tech stack pills -->
+              {slide.tech.length > 0 && (
+                <ul
+                  class="flex flex-wrap gap-2 border-t border-black/10 pt-4"
+                  aria-label="Tech stack"
+                >
+                  {slide.tech.map((t) => (
+                    <li class="rounded-full bg-accent/25 px-3 py-1 text-sm font-bold text-black/80">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
+          {slide.type === "image" && img && (
+            <div class="min-h-0 flex-1">
+              <button
+                type="button"
+                data-expand
+                data-full={full}
+                data-alt={slide.title || `${title} image`}
+                aria-label="Expand image"
+                class="group/img relative block h-full w-full cursor-zoom-in"
+              >
+                <Image
+                  src={img}
+                  alt={slide.title || `${title} image`}
+                  widths={[800, 1200, 1600]}
+                  sizes="67vw"
+                  class="h-full w-full object-contain"
+                />
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/75 px-4 py-1.5 text-sm font-bold text-white opacity-0 transition-opacity group-data-[active=true]/slide:group-hover/img:opacity-100"
+                >
+                  Click to expand
+                </span>
+              </button>
+            </div>
+          )}
+
+          <!-- Citations footer: numbers match the superscripts in the bullets -->
+          {refs.length > 0 && (
+            <ul
+              class="mt-4 flex flex-wrap gap-2 border-t border-black/10 pt-4"
+              aria-label="References"
+            >
+              {refs.map((r) => {
+                const Tag = r.url ? "a" : "span";
+                return (
+                  <li>
+                    <Tag
+                      {...(r.url
+                        ? {
+                            href: r.url,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }
+                        : {})}
+                      class:list={[
+                        "inline-flex items-center gap-2 rounded-full bg-accent/25 px-3 py-1 text-sm font-bold text-black/80",
+                        r.url &&
+                          "pointer-events-none transition-colors hover:bg-accent/40 group-data-[active=true]/slide:pointer-events-auto",
+                      ]}
+                    >
+                      <span class="text-accent-dark">{r.num}</span>
+                      {r.text}
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <!-- Order indicator -->
+    <div
+      class="mt-4 flex justify-center gap-2"
+      role="group"
+      aria-label="Choose slide"
+    >
+      {Array.from({ length: slideCount }, (_, i) => (
+        <button
+          type="button"
+          data-dot
+          aria-label={`Go to slide ${i + 1}`}
+          class="h-2.5 w-2.5 rounded-full bg-black/25 transition-all aria-[current=true]:w-6 aria-[current=true]:bg-accent"
+        ></button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Expanded image view: native <dialog>. Esc, the close button, or a click outside the image closes it. -->
+  <dialog
+    data-dialog
+    class="m-auto h-[95dvh] w-[95vw] max-h-none max-w-none overflow-hidden rounded-lg bg-black/90 p-4 backdrop:bg-black/70"
+  >
+    <form method="dialog" class="absolute right-3 top-3 z-10">
+      <button
+        class="rounded-full bg-white/90 px-4 py-1.5 text-sm font-bold text-black"
+        aria-label="Close expanded image"
+      >
+        Close
+      </button>
+    </form>
+    <img data-dialog-img src="" alt="" class="h-full w-full object-contain" />
+  </dialog>
+</section>
+
+<script>
+  // Runs once and sets up every carousel section on the page.
+  document
+    .querySelectorAll<HTMLElement>("[data-carousel-section]")
+    .forEach((root) => {
+      const track = root.querySelector<HTMLElement>("[data-track]");
+      if (!track) return;
+      const slides = Array.from(
+        track.querySelectorAll<HTMLElement>("[data-slide]"),
+      );
+      const dots = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-dot]"),
+      );
+      let active = 0;
+
+      const setActive = (index: number) => {
+        active = index;
+        slides.forEach((s, i) => (s.dataset.active = String(i === index)));
+        dots.forEach((d, i) => {
+          if (i === index) d.setAttribute("aria-current", "true");
+          else d.removeAttribute("aria-current");
+        });
+      };
+
+      // Scroll only the carousel (not the page) so the slide is centered.
+      const goTo = (index: number) => {
+        const slide = slides[index];
+        if (!slide) return;
+        track.scrollTo({
+          left:
+            slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2,
+          behavior: "smooth",
+        });
+      };
+
+      // Active slide = the one whose center is closest to the track center.
+      const update = () => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const dist = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        if (best !== active || !slides[0]?.dataset.active) setActive(best);
+      };
+
+      slides.forEach((s, i) => s.addEventListener("click", () => goTo(i)));
+      dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
+      track.addEventListener("scroll", update, { passive: true });
+      track.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight")
+          goTo(Math.min(active + 1, slides.length - 1));
+        if (e.key === "ArrowLeft") goTo(Math.max(active - 1, 0));
+      });
+      window.addEventListener("resize", update);
+      update();
+
+      // Click an image on the centered slide to expand it in the native dialog.
+      const dialog = root.querySelector<HTMLDialogElement>("[data-dialog]");
+      const dialogImg = root.querySelector<HTMLImageElement>(
+        "[data-dialog-img]",
+      );
+      if (dialog && dialogImg) {
+        track.querySelectorAll<HTMLElement>("[data-expand]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const slide = btn.closest<HTMLElement>("[data-slide]");
+            // Side slides only slide into the center; the center slide expands.
+            if (slide?.dataset.active !== "true") return;
+            dialogImg.src = btn.dataset.full ?? "";
+            dialogImg.alt = btn.dataset.alt ?? "";
+            dialog.showModal();
+          });
+        });
+        // Click on the dark area outside the image closes the dialog.
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    });
+</script>

@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import profile from "../assets/profile.jpeg";
+import SocialIcons from "./SocialIcons.astro";
+import {
+  NAME,
+  TITLE,
+  SUBTITLE,
+  BIO,
+  STATS,
+  CONNECT_BUTTON_TEXT,
+  CONNECT_BUTTON_LINK,
+} from "../data";
+---
+
+<section
+  id="about"
+  class="snap-section relative flex items-center overflow-hidden pt-28 pb-10 md:pt-20"
+>
+  <!-- soft background glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-accent/15 blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-2">
+    <!-- Text -->
+    <div class="order-2 text-center md:order-1 md:text-left">
+      <p class="fade-up text-lg text-black/60">Hi, I am</p>
+      <h1 class="fade-up d1 text-2xl font-bold sm:text-3xl">{NAME}</h1>
+      <h2 class="fade-up d1 mt-3 text-3xl font-black leading-tight text-accent sm:text-5xl lg:text-[3.25rem]">
+        {TITLE}
+        <span class="block text-2xl text-black/80 sm:text-4xl lg:text-4xl">
+          {SUBTITLE}
+        </span>
+      </h2>
+
+      <p class="fade-up d2 mx-auto mt-5 max-w-lg text-base leading-relaxed text-black/75 md:mx-0">
+        {BIO}
+      </p>
+
+      <!-- Button row: social icons + large button -->
+      <div class="fade-up d3 mt-7 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+        <SocialIcons />
+        <a
+          href={CONNECT_BUTTON_LINK}
+          target={"_blank"}
+          class="rounded-md bg-accent px-8 py-3 text-lg font-bold text-white transition-colors hover:bg-accent-dark"
+        >
+          {CONNECT_BUTTON_TEXT}
+        </a>
+      </div>
+
+      <dl class="fade-up d3 mx-auto mt-8 grid max-w-md grid-cols-3 divide-x divide-black/15 rounded-lg bg-card p-4 shadow-sm md:mx-0">
+        {STATS.map((s) => (
+          <div class="px-3 text-left first:pl-0">
+            <dt class="text-xl font-black text-accent sm:text-2xl">
+              {s.value}
+            </dt>
+            <dd class="text-xs font-bold text-black/70 sm:text-sm">
+              {s.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- Photo (circular crop) -->
+    <div class="fade-up d2 order-1 flex justify-center md:order-2 md:justify-end">
+      <div class="relative h-56 w-56 overflow-hidden rounded-full border-4 border-accent-dark bg-gray-300 shadow-xl sm:h-72 sm:w-72 lg:h-[26rem] lg:w-[26rem]">
+        <Image
+          src={profile}
+          alt={`Portrait of ${NAME}`}
+          width={1000}
+          height={1000}
+          loading="eager"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

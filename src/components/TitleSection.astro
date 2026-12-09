@@ -1,0 +1,19 @@
+---
+// A page with only a title, in the same format as the Resume heading.
+interface Props {
+  id: string; // anchor id, e.g. "youtube" (matches the nav link)
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<section
+  id={id}
+  class="snap-section relative flex items-start overflow-hidden px-5 pt-24 pb-10 sm:px-8"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <h2 class="text-5xl font-black text-accent sm:text-6xl">
+      {title}
+    </h2>
+  </div>
+</section>

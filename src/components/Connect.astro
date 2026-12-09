@@ -1,0 +1,38 @@
+---
+import SocialIcons from "./SocialIcons.astro";
+import {
+  CONNECT_TITLE,
+  CONNECT_TEXT,
+  CONNECT_BUTTON_TEXT,
+  CONNECT_BUTTON_LINK,
+} from "../data";
+---
+
+<section
+  id="connect"
+  class="snap-section relative flex flex-col items-center justify-center overflow-hidden px-5 pt-24 pb-10 text-center sm:px-8"
+>
+  <h2 class="text-5xl font-black text-accent sm:text-6xl">
+    {CONNECT_TITLE}
+  </h2>
+
+  <!-- Row 1: same text size as the About Me paragraph -->
+  <p class="mt-6 max-w-lg text-base leading-relaxed text-black/75">
+    {CONNECT_TEXT}
+  </p>
+
+  <!-- Row 2: connect button -->
+  <a
+    href={CONNECT_BUTTON_LINK}
+    target="_blank"
+    rel="noopener"
+    class="mt-6 rounded-md bg-accent px-8 py-3 text-lg font-bold text-white transition-colors hover:bg-accent-dark"
+  >
+    {CONNECT_BUTTON_TEXT}
+  </a>
+
+  <!-- Row 3: social icons -->
+  <div class="mt-6">
+    <SocialIcons />
+  </div>
+</section>

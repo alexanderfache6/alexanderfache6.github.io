@@ -1,0 +1,98 @@
+---
+import {
+  RESUME_TITLE,
+  RESUME_SUBTEXT,
+  RESUME_DOWNLOAD_TEXT,
+  SKILLS,
+} from "../data";
+
+// Resume PDF lives at src/assets/resume.pdf. The glob keeps the build working
+// even before the file exists.
+const files = import.meta.glob("../assets/resume.pdf", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const resumeUrl = Object.values(files)[0] as string | undefined;
+---
+
+<section
+  id="resume"
+  class="snap-section relative flex items-start overflow-hidden px-5 pt-24 pb-10 sm:px-8 md:items-stretch md:pt-24"
+>
+  <div class="mx-auto grid w-full max-w-6xl gap-10 md:grid-cols-2">
+    <!-- Left half: title, subtext, download, skills -->
+    <div class="flex flex-col items-start text-left">
+      <h2 class="text-5xl font-black text-accent sm:text-6xl">
+        {RESUME_TITLE}
+      </h2>
+      <p class="mt-3 max-w-md text-base leading-relaxed text-black/70">
+        {RESUME_SUBTEXT}
+      </p>
+
+      {resumeUrl && (
+        <a
+          href={resumeUrl}
+          download="Alexander_Fache_Resume.pdf"
+          class="mt-5 inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-bold text-white transition-colors hover:bg-accent-dark"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+          </svg>
+          {RESUME_DOWNLOAD_TEXT}
+        </a>
+      )}
+
+      <!-- Equal space above and below the label (my-6) -->
+      <h3 class="my-6 text-lg font-bold text-black/70">Timeline</h3>
+      <ul class="space-y-3">
+        {SKILLS.map(([start, end, text]) => (
+          <li class="flex items-start gap-3 text-base text-black/70">
+            {/* <span
+              aria-hidden="true"
+              class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black/70"
+            ></span> */}
+            <span>
+              <strong class="font-bold">
+                {end ? start + " - " + end : start}
+              </strong>{" "}
+              {text}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Right half: PDF viewer -->
+    <div class="h-[70vh] w-full overflow-hidden rounded-lg bg-card shadow-md md:h-[calc(100dvh-8rem)]">
+      {resumeUrl && (
+        <object
+          data={resumeUrl}
+          type="application/pdf"
+          class="h-full w-full"
+          aria-label="Resume PDF"
+        >
+          <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-black/70">
+            <p>Your browser can't display the PDF here.</p>
+            <a
+              href={resumeUrl}
+              download="resume.pdf"
+              class="font-bold text-accent-dark underline"
+            >
+              Download resume instead
+            </a>
+          </div>
+        </object>
+      )}
+    </div>
+  </div>
+</section>
