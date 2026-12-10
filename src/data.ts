@@ -183,8 +183,15 @@ export const PROJECTS_CAROUSEL: CarouselSlide[] = [PROJECT_1, PROJECT_2, PROJECT
 // Title-only pages. Content to be added later.
 export const PHOTOGRAPHY_TITLE = 'Photography';
 export const YOUTUBE_TITLE = 'YouTube';
+export const YOUTUBE_SUBTEXT = 'Follow my channel for (albeit sporadic) drone tutorials, builds, and flights.';
+export const YOUTUBE_BUTTON_TEXT = 'Visit Channel';
+export const YOUTUBE_PLAYLIST: string[] = [
+  'https://youtu.be/O_M2sj6SWtg?si=DBoXL0jhNCtg_7WG',
+  'https://youtu.be/y03S0TfaqKw?si=hBY3e-Z8la9NidZz',
+  'https://youtu.be/19BwodFNUZQ?si=7-ISHp094ftAPGli',
+  'https://youtu.be/jJdLuG7X3gU?si=dNtLOSr4drHHZx_V'
+];
 
-// Connect page (final section).
 export const CONNECT_TITLE = 'Connect';
 export const CONNECT_TEXT = 'If you\'re interested in my work or just want to talk about satellite products and EO, please reach out on LinkedIn';
 
@@ -195,9 +202,9 @@ export const CONNECT_TEXT = 'If you\'re interested in my work or just want to ta
 // shows them as pills at the bottom of the slide. Leave url as '' for no link.
 // A slide can also list extra keys in its own `cites: ['moon_2022']` field.
 export const REFERENCES: Record<string, { text: string; url?: string }> = {
-  Allred_2025: { text: 'Allred et al., 2025', url: '' },
-  Moon_2022: { text: 'Moon et al., 2022', url: '' },
-  Zhu_2014: { text: 'Zhu et al., 2014', url: '' },
+  Allred_2025: { text: 'Allred et al., 2025', url: 'https://doi.org/10.1038/s41597-025-06160-9' },
+  Moon_2022: { text: 'Moon et al., 2022', url: 'https://doi.org/10.1038/s41597-022-01570-5' },
+  Zhu_2014: { text: 'Zhu et al., 2014', url: 'https://doi.org/10.1016/j.rse.2014.01.011' },
 };
 
 

@@ -1,0 +1,76 @@
+---
+// YouTube page: title + subtext, then a grid of standard YouTube embeds.
+import {
+  YOUTUBE_TITLE,
+  YOUTUBE_SUBTEXT,
+  YOUTUBE_PLAYLIST,
+  YOUTUBE_BUTTON_TEXT,
+  YOUTUBE,
+} from "../data";
+
+// Gets the video id from a watch, youtu.be, shorts, live or embed link.
+const videoId = (link: string) => {
+  try {
+    const url = new URL(link);
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id =
+      url.hostname === "youtu.be"
+        ? parts[0]
+        : (url.searchParams.get("v") ??
+          (["shorts", "live", "embed"].includes(parts[0]) ? parts[1] : null));
+    if (id && /^[\w-]{11}$/.test(id)) return id;
+  } catch {
+    // not a URL: reported below
+  }
+  console.warn(`[youtube] skipped a link that isn't a video URL: ${link}`);
+  return null;
+};
+
+const videos = YOUTUBE_PLAYLIST.map(videoId).filter((id) => id !== null);
+---
+
+<section
+  id="youtube"
+  class="snap-section relative flex items-start px-5 pt-24 pb-10 sm:px-8"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <h2 class="text-5xl font-black text-accent sm:text-6xl">{YOUTUBE_TITLE}</h2>
+    <p class="mt-3 max-w-xl text-base leading-relaxed text-black/70">
+      {YOUTUBE_SUBTEXT}
+    </p>
+
+    <!-- Channel button, same style as the Resume download button -->
+    <a
+      href={YOUTUBE}
+      target="_blank"
+      rel="noopener"
+      class="mt-5 inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-bold text-white transition-colors hover:bg-accent-dark"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="h-5 w-5"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+      </svg>
+      {YOUTUBE_BUTTON_TEXT}
+    </a>
+
+    <ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((id) => (
+        <li class="aspect-video overflow-hidden rounded-lg bg-card shadow-md">
+          <iframe
+            class="h-full w-full"
+            src={`https://www.youtube.com/embed/${id}`}
+            title="YouTube video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
