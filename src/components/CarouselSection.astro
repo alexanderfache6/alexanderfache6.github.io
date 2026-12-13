@@ -3,6 +3,7 @@
 // a title, a subtext line, then a carousel of text/image slides.
 import { Image, getImage } from "astro:assets";
 import { REFERENCES, type CarouselSlide } from "../data";
+import RefPill from "./RefPill.astro";
 
 interface Props {
   id: string; // anchor id, e.g. "research" (matches the nav link)
@@ -82,7 +83,7 @@ const slideCount = slides.length;
 <section
   id={id}
   data-carousel-section
-  class="snap-section relative flex flex-col overflow-hidden px-5 pt-24 pb-8 sm:px-8"
+  class="snap-section relative flex flex-col overflow-hidden px-5 pt-32 lg:pt-24 pb-8 sm:px-8"
 >
   <div class="mx-auto w-full max-w-6xl">
     <h2 class="text-5xl font-black text-accent sm:text-6xl">
@@ -204,15 +205,18 @@ const slideCount = slides.length;
               </div>
 
               <!-- Tech stack pills -->
-              {slide.tech.length > 0 && (
+              {(slide.tech.length > 0 || refs.length > 0) && (
                 <ul
                   class="flex flex-wrap gap-2 border-t border-black/10 pt-4"
-                  aria-label="Tech stack"
+                  aria-label="Tech stack and references"
                 >
                   {slide.tech.map((t) => (
                     <li class="rounded-full bg-accent/25 px-3 py-1 text-sm font-bold text-black/80">
                       {t}
                     </li>
+                  ))}
+                  {refs.map((r) => (
+                    <RefPill num={r.num} text={r.text} url={r.url} />
                   ))}
                 </ul>
               )}
@@ -247,35 +251,14 @@ const slideCount = slides.length;
           )}
 
           <!-- Citations footer: numbers match the superscripts in the bullets -->
-          {refs.length > 0 && (
+          {slide.type !== "project" && refs.length > 0 && (
             <ul
               class="mt-4 flex flex-wrap gap-2 border-t border-black/10 pt-4"
               aria-label="References"
             >
-              {refs.map((r) => {
-                const Tag = r.url ? "a" : "span";
-                return (
-                  <li>
-                    <Tag
-                      {...(r.url
-                        ? {
-                            href: r.url,
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                          }
-                        : {})}
-                      class:list={[
-                        "inline-flex items-center gap-2 rounded-full bg-accent/25 px-3 py-1 text-sm font-bold text-black/80",
-                        r.url &&
-                          "pointer-events-none transition-colors hover:bg-accent/40 group-data-[active=true]/slide:pointer-events-auto",
-                      ]}
-                    >
-                      <span class="text-accent-dark">{r.num}</span>
-                      {r.text}
-                    </Tag>
-                  </li>
-                );
-              })}
+              {refs.map((r) => (
+                <RefPill num={r.num} text={r.text} url={r.url} />
+              ))}
             </ul>
           )}
         </div>

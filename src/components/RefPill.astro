@@ -1,0 +1,26 @@
+---
+// One numbered citation pill (a link if the reference has a url).
+interface Props {
+  num: number;
+  text: string;
+  url?: string;
+}
+const { num, text, url } = Astro.props;
+const Tag = url ? "a" : "span";
+---
+
+<li>
+  <Tag
+    {...(url
+      ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+      : {})}
+    class:list={[
+      "inline-flex items-center gap-2 rounded-full bg-accent/25 px-3 py-1 text-sm font-bold text-black/80",
+      url &&
+        "pointer-events-none transition-colors hover:bg-accent/40 group-data-[active=true]/slide:pointer-events-auto",
+    ]}
+  >
+    <span class="text-accent-dark">{num}</span>
+    {text}
+  </Tag>
+</li>
