@@ -51,7 +51,7 @@ export const SKILLS: [string, string, string][] = [
 ];
 
 export const RESEARCH_TITLE = 'Research Experience';
-export const RESEARCH_SUBTEXT = 'I am currently a graduate research assistant in the Land Cover and Surface Climate Group at Boston University and advised by Professor Mark Friedl';
+export const RESEARCH_SUBTEXT = 'I am currently a graduate research assistant in the Land Cover and Surface Climate Group at Boston University and advised by Professor Mark Friedl.';
 
 export type CarouselSlide =
   | { type: 'text'; title: string; bullets: string[]; cites?: string[] }
@@ -121,7 +121,7 @@ export const RESEARCH_7: CarouselSlide = {
 export const RESEARCH_CAROUSEL: CarouselSlide[] = [RESEARCH_1, RESEARCH_2, RESEARCH_3, RESEARCH_4, RESEARCH_5, RESEARCH_6, RESEARCH_7];
 
 export const INDUSTRY_TITLE = 'Industry Experience';
-export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software engineer';
+export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software engineer.';
 
 export const INDUSTRY_1: CarouselSlide = {
   type: 'text',
@@ -139,43 +139,51 @@ export const INDUSTRY_CAROUSEL: CarouselSlide[] = [INDUSTRY_1, INDUSTRY_2];
 
 // Projects section. Same structure as Research and Industry.
 export const PROJECTS_TITLE = 'Projects';
-export const PROJECTS_SUBTEXT = 'A collection of personal projects';
+export const PROJECTS_SUBTEXT = 'A collection of personal projects.';
 
 export const PROJECT_1: CarouselSlide = {
   type: 'project',
   title: 'Spatiotemporal Mapping of Annual Fire Events in Yellowstone National Park (2000 - 2024) Using CCDC',
   link: '',
   linkText: '',
-  bullets: ['', '', 'CCDC{Zhu_2014}'],
+  bullets: [
+    'Forest, barren, water classification from Landsat 9 B, G, R, NIR, SWIR1, SWIR 2.',
+    'Fire break event detection via CCDC{Zhu_2014}.',
+    'Fire event segmentation and classification into small/medium/large spread.'
+  ],
   image: '/projects/ccdc.png',
-  tech: ['Landsat 9', 'Google Earth Engine', 'JavaScript'],
+  tech: ['Landsat 9', 'Google Earth Engine'],
 };
 export const PROJECT_2: CarouselSlide = {
   type: 'project',
   title: 'Drone YouTube Channel and Tutorials',
   link: 'https://www.youtube.com/@AlexFache',
   linkText: '',
-  bullets: ['', '', ''],
-  image: 'project2.png',
-  tech: ['32 videos', '2.5k+ subscribers', '400k+ views'],
+  bullets: ['Drone tutorials, builds, and flights.'],
+  image: '/projects/youtube.png',
+  tech: ['31 videos', '2.5k+ subscribers', '400k+ views'],
 };
 export const PROJECT_3: CarouselSlide = {
   type: 'project',
   title: '10+ Years of Fantasy Football Matchup Visualizations',
   link: '',
   linkText: '',
-  bullets: ['', '', ''],
-  image: 'project2.png',
+  bullets: [
+    'Seasonal standings, matchups, draft recap.',
+    'Individual manager statistics, head to head record.',
+    'Matchup history integrated with NFL stats.'
+  ],
+  image: '/projects/football.png',
   tech: ['streamlit'],
 };
 export const PROJECT_4: CarouselSlide = {
   type: 'project',
   title: 'Property Management via Aerial Drone Imaging, Processing, Change Detection',
-  link: '',
+  link: 'https://alexanderfache6.github.io/dronezz/',
   linkText: '',
-  bullets: ['', '', ''],
-  image: 'project2.png',
-  tech: [''],
+  bullets: ['Grass health anomaly detection with Parrot Anafi drone.'],
+  image: '/projects/dronezzz.png',
+  tech: ['OpenCV', 'Pix4D'],
 };
 
 export const PROJECTS_CAROUSEL: CarouselSlide[] = [PROJECT_1, PROJECT_2, PROJECT_3, PROJECT_4];
@@ -186,10 +194,37 @@ export const YOUTUBE_TITLE = 'YouTube';
 export const YOUTUBE_SUBTEXT = 'Follow my channel for (albeit sporadic) drone tutorials, builds, and flights.';
 export const YOUTUBE_BUTTON_TEXT = 'Visit Channel';
 export const YOUTUBE_PLAYLIST: string[] = [
-  'https://youtu.be/O_M2sj6SWtg?si=DBoXL0jhNCtg_7WG',
-  'https://youtu.be/y03S0TfaqKw?si=hBY3e-Z8la9NidZz',
-  'https://youtu.be/19BwodFNUZQ?si=7-ISHp094ftAPGli',
-  'https://youtu.be/jJdLuG7X3gU?si=dNtLOSr4drHHZx_V'
+  'https://youtu.be/jJdLuG7X3gU?si=vRHSjq8Y1Qzzq55o',
+  'https://youtu.be/0MilDCdd5Uc?si=IBkV5T_TL2ex7R3F',
+  'https://youtu.be/qjk2rEYNKb8?si=5ST8cKDQAeLaQFlB',
+  'https://youtu.be/JG019mdAncQ?si=qAryj9u9a8aTFEcr',
+  'https://youtu.be/19BwodFNUZQ?si=HdTsnUO3QbTvD34b',
+  'https://youtu.be/RfBFWSHofuU?si=wAiPgHS9msDWX6_s',
+  'https://youtu.be/KstHyL5aiss?si=do3uul0Bqgmgi8QW',
+  'https://youtu.be/JUQIx1xaaJY?si=2rL_JQw9ibQfK4Ik',
+  'https://youtu.be/N00TCQKzFw4?si=OXY0Fuk2aEDraqY8',
+  'https://youtu.be/y03S0TfaqKw?si=RhgggwXgHawV3AVU',
+  'https://youtu.be/zaKCYGf6k08?si=G3dnuRQOiu9h0kNR',
+  'https://youtu.be/-VmMn25OTAI?si=KXBapgE2TPZqodcZ',
+  'https://youtu.be/cuWBjiecqog?si=aAV2Y-nO8rVe-WAe',
+  'https://youtu.be/Bg3hINTYmuI?si=9m11Oxp0ZyjPNCYL',
+  'https://youtu.be/A7JpgpJadKM?si=ncNQzmJ5drBzCWr-',
+  'https://youtu.be/kWdP9cfeoEE?si=orSwnOn9O__QFjo_',
+  'https://youtu.be/O_M2sj6SWtg?si=KNlBIyrSMenxirkC',
+  'https://youtu.be/HFnzAb_eblk?si=MsWhK4hmT_QC_kty',
+  'https://youtu.be/U5o-FI_EocY?si=yOdB0kl8653_KLis',
+  'https://youtu.be/xA6Kyb1gMY8?si=95nOPpX94f09B15w',
+  'https://youtu.be/yYNyzfW2K5U?si=sXCjG2KakuhR6u5C',
+  'https://youtu.be/HifLeYHkYfg?si=Btnvv9vbmObfQFaw',
+  'https://youtu.be/RlmGSs8XlH8?si=IccBozXNqonmBIsh',
+  'https://youtu.be/BNzeVGD8IZI?si=EdwMO5i0B_E3gN6x',
+  'https://youtu.be/w40P1CQQ9Ls?si=JYge4OJPU3N6u6jP',
+  'https://youtu.be/xL1QglHdlYc?si=Yg_dpjRiobJ1WHMd',
+  'https://youtu.be/dDOQI5NoNP0?si=la-PXI46TsXLkP_R',
+  'https://youtu.be/wsrRNqihjE4?si=Z1_OOcUmEfQrR6xT',
+  'https://youtu.be/6MhJuNjrY00?si=7GeId39hg6vnSaaK',
+  'https://youtu.be/VckkcPoyvGk?si=2WYVqjiMkAM1AIJO',
+  'https://youtu.be/UjDyiiZqQLY?si=X6msOEkIdxX9ZVG_'
 ];
 
 export const CONNECT_TITLE = 'Connect';
