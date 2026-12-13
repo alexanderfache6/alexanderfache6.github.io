@@ -125,13 +125,13 @@ export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software e
 
 export const INDUSTRY_1: CarouselSlide = {
   type: 'text',
-  title: 'Forward Deployed Engineer (2022 - 2024)',
-  bullets: ['', '', '', ''],
+  title: 'Senior Forward Deployed Engineer + Customer Success Manager (2024 - 2025)',
+  bullets: [''],
 };
 export const INDUSTRY_2: CarouselSlide = {
   type: 'text',
-  title: 'Senior Forward Deployed Engineer + Customer Success Manager (2024 - 2025)',
-  bullets: ['', '', '', ''],
+  title: 'Forward Deployed Engineer (2022 - 2024)',
+  bullets: [''],
 };
 
 // TODO c3 stuff done high level, like resume
