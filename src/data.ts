@@ -24,7 +24,7 @@ export const NAV = [
   { label: 'Research', href: '#research' },
   { label: 'Industry', href: '#industry' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Photography', href: '#photography' },
+  // { label: 'Photography', href: '#photography' },
   { label: 'YouTube', href: '#youtube' },
   { label: 'Resume', href: '#resume' },
   { label: 'Connect', href: '#connect' },
@@ -73,8 +73,8 @@ export const RESEARCH_1: CarouselSlide = {
   bullets: [
     'Optical remote sensing platforms: Landsat, Sentinel-2, PlanetScope, NEON AOP, PhenoCam',
     'Vegetation: EVI2 derived phenology metrics{Moon_2022}, vegetation indices',
-    'Change detection: CCDC{Zhu_2014}, ',
-    'Land cover classification: ',
+    'Change detection: CCDC{Zhu_2014}',
+    // 'Land cover classification: ',
     'Machine learning: random forests',
     'Cloud computing: Google Earth Engine, Shared Compute Cluster',
     'Tools: QGIS, Jupyter, ArcGIS Pro'
@@ -118,7 +118,7 @@ export const RESEARCH_7: CarouselSlide = {
   bullets: [''],
 };
 
-export const RESEARCH_CAROUSEL: CarouselSlide[] = [RESEARCH_1, RESEARCH_2, RESEARCH_3, RESEARCH_4, RESEARCH_5, RESEARCH_6, RESEARCH_7];
+export const RESEARCH_CAROUSEL: CarouselSlide[] = [RESEARCH_1, RESEARCH_2, RESEARCH_3, RESEARCH_5];
 
 export const INDUSTRY_TITLE = 'Industry Experience';
 export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software engineer.';
@@ -126,12 +126,12 @@ export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software e
 export const INDUSTRY_1: CarouselSlide = {
   type: 'text',
   title: 'Senior Forward Deployed Engineer + Customer Success Manager (2024 - 2025)',
-  bullets: [''],
+  bullets: [],
 };
 export const INDUSTRY_2: CarouselSlide = {
   type: 'text',
   title: 'Forward Deployed Engineer (2022 - 2024)',
-  bullets: [''],
+  bullets: [],
 };
 
 // TODO c3 stuff done high level, like resume
@@ -147,7 +147,7 @@ export const PROJECT_1: CarouselSlide = {
   link: '',
   linkText: '',
   bullets: [
-    'Forest, barren, water classification from Landsat 9 B, G, R, NIR, SWIR1, SWIR 2.',
+    'Forest, barren, water classification from Landsat 9 bands: B, G, R, NIR, SWIR1, SWIR 2.',
     'Fire break event detection via CCDC{Zhu_2014}.',
     'Fire event segmentation and classification into small/medium/large spread.'
   ],
@@ -169,8 +169,9 @@ export const PROJECT_3: CarouselSlide = {
   link: '',
   linkText: '',
   bullets: [
-    'Seasonal standings, matchups, draft recap.',
+    'Per season: standings, matchup schedule, draft recap, matchup stats.',
     'Individual manager statistics, head to head record.',
+    'Historical matchups and league wide stats and records.',
     'Matchup history integrated with NFL stats.'
   ],
   image: '/projects/football.png',
