@@ -108,7 +108,7 @@ const slideCount = slides.length;
           role="group"
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${slideCount}`}
-          class="group/slide flex h-[52vh] min-h-[18rem] w-[66.667vw] shrink-0 cursor-pointer snap-center flex-col overflow-hidden rounded-lg bg-card p-6 opacity-50 shadow-md transition-opacity duration-300 data-[active=true]:cursor-default data-[active=true]:opacity-100 md:h-[calc(100dvh-19rem)] md:p-8"
+          class="group/slide [container-type:size] flex h-[52vh] min-h-[18rem] w-[66.667vw] shrink-0 cursor-pointer snap-center flex-col overflow-hidden rounded-lg bg-card p-6 opacity-50 shadow-md transition-opacity duration-300 data-[active=true]:cursor-default data-[active=true]:opacity-100 md:h-[calc(100dvh-19rem)] md:p-8"
         >
           {slide.type !== "project" && slide.title && (
             <h3 class="mb-4 text-xl font-black text-black/80">{slide.title}</h3>
@@ -136,9 +136,9 @@ const slideCount = slides.length;
 
           {slide.type === "project" && (
             <div class="flex min-h-0 flex-1 flex-col gap-4">
-              <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-6 md:grid-cols-2 md:grid-rows-none">
-                <!-- Left half: title, optional link, bullets -->
-                <div class="min-h-0 overflow-y-auto">
+
+              <!-- Title (and optional link) across the full width of the slide -->
+              <div>
                   <h3 class="text-2xl font-black text-black/80">
                     {slide.title}
                   </h3>
@@ -154,7 +154,11 @@ const slideCount = slides.length;
                       ↗
                     </a>
                   )}
-                  <ul class="mt-4 space-y-3">
+              </div>
+              <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-6 md:grid-cols-2 md:grid-rows-none">
+                <!-- Left half: bullets -->
+                <div class="min-h-0 overflow-y-auto">
+                  <ul class="space-y-3">
                     {bulletParts.map((parts) => (
                       <li class="flex items-start gap-3 text-base font-bold text-black/80">
                         <span
@@ -174,7 +178,7 @@ const slideCount = slides.length;
                 </div>
 
                 <!-- Right half: image -->
-                <div class="h-36 md:h-auto">
+                <div data-image-cell class="flex h-36 items-center justify-center [contain:size] md:h-auto">
                   {img ? (
                     <button
                       type="button"
@@ -182,14 +186,15 @@ const slideCount = slides.length;
                       data-full={full}
                       data-alt={slide.title || `${title} image`}
                       aria-label="Expand image"
-                      class="group/img relative block h-full w-full cursor-zoom-in"
+                      class="group/img relative block shrink-0 cursor-zoom-in"
                     >
                       <Image
                         src={img}
                         alt={slide.title || `${title} image`}
                         widths={[800, 1200, 1600]}
                         sizes="33vw"
-                        class="h-full w-full object-contain"
+                        class="h-auto"
+                        style={`width: min(50cqw, calc(var(--box-h, 9rem) * ${img.width} / ${img.height}))`}
                       />
                       <span
                         aria-hidden="true"
@@ -224,21 +229,22 @@ const slideCount = slides.length;
           )}
 
           {slide.type === "image" && img && (
-            <div class="min-h-0 flex-1">
+            <div data-image-cell class="flex min-h-0 flex-1 items-center justify-center">
               <button
                 type="button"
                 data-expand
                 data-full={full}
                 data-alt={slide.title || `${title} image`}
                 aria-label="Expand image"
-                class="group/img relative block h-full w-full cursor-zoom-in"
+                class="group/img relative block shrink-0 cursor-zoom-in"
               >
                 <Image
                   src={img}
                   alt={slide.title || `${title} image`}
                   widths={[800, 1200, 1600]}
-                  sizes="67vw"
-                  class="h-full w-full object-contain"
+                  sizes="34vw"
+                  class="h-auto"
+                  style={`width: min(50cqw, calc(var(--box-h, 9rem) * ${img.width} / ${img.height}))`}
                 />
                 <span
                   aria-hidden="true"
@@ -359,6 +365,15 @@ const slideCount = slides.length;
       });
       window.addEventListener("resize", update);
       update();
+
+      // Free height for images = slide height minus title row and tech/citation row.
+      // That is the height of the image container, so publish it as --box-h.
+      root.querySelectorAll<HTMLElement>("[data-image-cell]").forEach((cell) => {
+        const publish = () =>
+          cell.style.setProperty("--box-h", cell.clientHeight + "px");
+        new ResizeObserver(publish).observe(cell);
+        publish();
+      });
 
       // Click an image on the centered slide to expand it in the native dialog.
       const dialog = root.querySelector<HTMLDialogElement>("[data-dialog]");

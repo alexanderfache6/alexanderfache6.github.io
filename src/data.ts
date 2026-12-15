@@ -255,7 +255,7 @@ export const YOUTUBE_PLAYLIST: string[] = [
 ];
 
 export const CONNECT_TITLE = 'Connect';
-export const CONNECT_TEXT = 'If you\'re interested in my work or just want to talk about satellite products and EO, please reach out on LinkedIn';
+export const CONNECT_TEXT = 'If you\'re interested in my work or just want to talk about satellite products and EO, please reach out on LinkedIn.';
 
 // References for the carousel citations. Key format: name_year.
 // In any bullet, write {key} where the citation belongs, e.g.
