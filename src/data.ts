@@ -187,7 +187,33 @@ export const PROJECT_4: CarouselSlide = {
   tech: ['OpenCV', 'Pix4D'],
 };
 
-export const PROJECTS_CAROUSEL: CarouselSlide[] = [PROJECT_1, PROJECT_2, PROJECT_3, PROJECT_4];
+export const PROJECT_5: CarouselSlide = {
+  type: 'project',
+  title: 'US Traffic Accidents and Weather Events Analysis',
+  link: 'https://alexanderfache6.github.io/traffic-accident-weather-analysis/',
+  linkText: '',
+  bullets: [
+    'Crash analysis of 300,000+ Georgia accidents.'
+  ],
+  image: '/projects/GA.png',
+  tech: ['Python']
+}
+
+export const PROJECT_6: CarouselSlide = {
+  type: 'project',
+  title: 'The Cancer Genome Atlas - Kidney Clear Cell Carcinoma',
+  link: 'https://alexanderfache6.github.io/TCGA-kidney/',
+  linkText: '',
+  bullets: [
+    'Detection of necrosis, stroma, and tumor for kidney clear cell carcinoma cells from quality controlled tissue slide samples.',
+    'Image normalization, data augmentation, feature generation, dimensionality reduction.',
+    'Classification via K-Nearest Neighbors, Support Vector Machine, Random Forest.'
+  ],
+  image: '/projects/tcga.png',
+  tech: ['Python', 'KNN', 'SVM', 'RF']
+}
+
+export const PROJECTS_CAROUSEL: CarouselSlide[] = [PROJECT_1, PROJECT_2, PROJECT_3, PROJECT_4, PROJECT_5, PROJECT_6];
 
 // Title-only pages. Content to be added later.
 export const PHOTOGRAPHY_TITLE = 'Photography';
