@@ -133,12 +133,18 @@ export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software e
 export const INDUSTRY_1: CarouselSlide = {
   type: 'text',
   title: 'Senior Forward Deployed Engineer + Customer Success Manager (2024 - 2025)',
-  bullets: [],
+  bullets: [
+    'Management and deployment of enterprise applications from pilot phase to production.',
+    'User acceptance testing (UAT), production readiness reviews (PRR) with leadership'
+  ],
 };
 export const INDUSTRY_2: CarouselSlide = {
   type: 'text',
   title: 'Forward Deployed Engineer (2022 - 2024)',
-  bullets: [],
+  bullets: [
+    'Full stack development: feature enhancements, bug fixes, operations support, application deployment.',
+    'OpenSearch health monitoring dashboards for cluster resource, user activity, application logging.'
+  ],
 };
 export const INDUSTRY_CAROUSEL: CarouselSlide[] = [INDUSTRY_1, INDUSTRY_2];
 
