@@ -2,8 +2,8 @@ export const NAME = 'Alex Faché';
 export const TITLE = 'Remote Sensing Researcher';
 export const SUBTITLE = '@ Boston University';
 export const BIO = 'Seeking a full-time role in remote sensing, geospatial algorithms, and software engineering. Let\'s connect!';
-export const RESUME = '';
-export const EMAIL = '';
+
+// ================================================================================
 
 export const LINKEDIN = 'https://www.linkedin.com/in/alexanderfache/';
 export const GITHUB = 'https://github.com/alexanderfache6';
@@ -14,11 +14,11 @@ export const SOCIALS = [
   { label: 'YouTube', icon: 'youtube', href: YOUTUBE },
 ] as const;
 
-// Large button next to the icons.
 export const CONNECT_BUTTON_TEXT = 'Connect!';
 export const CONNECT_BUTTON_LINK = LINKEDIN;
 
-// Nav targets for sections that will be added next.
+// ================================================================================
+
 export const NAV = [
   { label: 'About', href: '#about' },
   { label: 'Research', href: '#research' },
@@ -30,12 +30,13 @@ export const NAV = [
   { label: 'Connect', href: '#connect' },
 ];
 
-// Stats card placeholders.
-export const STATS = [
-  { value: '0+', label: 'Stat One' },
-  { value: '0+', label: 'Stat Two' },
-  { value: '0+', label: 'Stat Three' },
-];
+// export const STATS = [
+//   { value: '0+', label: 'Stat One' },
+//   { value: '0+', label: 'Stat Two' },
+//   { value: '0+', label: 'Stat Three' },
+// ];
+
+// ================================================================================
 
 export const RESUME_TITLE = 'Resume';
 export const RESUME_SUBTEXT = 'Remote Sensing Researcher and Software Engineer';
@@ -50,8 +51,7 @@ export const SKILLS: [string, string, string][] = [
   ['2016', '2020', 'BS in Electrical Engineering from Georgia Tech'],
 ];
 
-export const RESEARCH_TITLE = 'Research Experience';
-export const RESEARCH_SUBTEXT = 'I am currently a graduate research assistant in the Land Cover and Surface Climate Group at Boston University and advised by Professor Mark Friedl.';
+// ================================================================================
 
 export type CarouselSlide =
   | { type: 'text'; title: string; bullets: string[]; cites?: string[] }
@@ -66,6 +66,11 @@ export type CarouselSlide =
       tech: string[]; // pills
       cites?: string[]; // extra reference keys for the footer
     };
+
+// ================================================================================
+
+export const RESEARCH_TITLE = 'Research Experience';
+export const RESEARCH_SUBTEXT = 'I am currently a graduate research assistant in the Land Cover and Surface Climate Group at Boston University and advised by Professor Mark Friedl.';
 
 export const RESEARCH_1: CarouselSlide = {
   type: 'text',
@@ -120,6 +125,8 @@ export const RESEARCH_7: CarouselSlide = {
 
 export const RESEARCH_CAROUSEL: CarouselSlide[] = [RESEARCH_1, RESEARCH_2, RESEARCH_3, RESEARCH_5];
 
+// ================================================================================
+
 export const INDUSTRY_TITLE = 'Industry Experience';
 export const INDUSTRY_SUBTEXT = 'Former senior full stack, enterprise software engineer.';
 
@@ -133,11 +140,10 @@ export const INDUSTRY_2: CarouselSlide = {
   title: 'Forward Deployed Engineer (2022 - 2024)',
   bullets: [],
 };
-
-// TODO c3 stuff done high level, like resume
 export const INDUSTRY_CAROUSEL: CarouselSlide[] = [INDUSTRY_1, INDUSTRY_2];
 
-// Projects section. Same structure as Research and Industry.
+// ================================================================================
+
 export const PROJECTS_TITLE = 'Projects';
 export const PROJECTS_SUBTEXT = 'A collection of personal projects.';
 
@@ -186,7 +192,6 @@ export const PROJECT_4: CarouselSlide = {
   image: '/projects/dronezzz.png',
   tech: ['OpenCV', 'Pix4D'],
 };
-
 export const PROJECT_5: CarouselSlide = {
   type: 'project',
   title: 'US Traffic Accidents and Weather Events Analysis',
@@ -198,7 +203,6 @@ export const PROJECT_5: CarouselSlide = {
   image: '/projects/GA.png',
   tech: ['Python']
 }
-
 export const PROJECT_6: CarouselSlide = {
   type: 'project',
   title: 'The Cancer Genome Atlas - Kidney Clear Cell Carcinoma',
@@ -215,8 +219,12 @@ export const PROJECT_6: CarouselSlide = {
 
 export const PROJECTS_CAROUSEL: CarouselSlide[] = [PROJECT_1, PROJECT_2, PROJECT_3, PROJECT_4, PROJECT_5, PROJECT_6];
 
-// Title-only pages. Content to be added later.
+// ================================================================================
+
 export const PHOTOGRAPHY_TITLE = 'Photography';
+
+// ================================================================================
+
 export const YOUTUBE_TITLE = 'YouTube';
 export const YOUTUBE_SUBTEXT = 'Follow my channel for (albeit sporadic) drone tutorials, builds, and flights.';
 export const YOUTUBE_BUTTON_TEXT = 'Visit Channel';
@@ -254,21 +262,18 @@ export const YOUTUBE_PLAYLIST: string[] = [
   'https://youtu.be/UjDyiiZqQLY?si=X6msOEkIdxX9ZVG_'
 ];
 
+// ================================================================================
+
+// TODO page for fun sites I like, like reviews. not quite blog level
+// list of tools I like
+
 export const CONNECT_TITLE = 'Connect';
 export const CONNECT_TEXT = 'If you\'re interested in my work or just want to talk about satellite products and EO, please reach out on LinkedIn.';
 
-// References for the carousel citations. Key format: name_year.
-// In any bullet, write {key} where the citation belongs, e.g.
-//   bullets: ['PlanetScope phenology {moon_2022}']
-// Each slide numbers its citations 1, 2, 3... in order of first appearance and
-// shows them as pills at the bottom of the slide. Leave url as '' for no link.
-// A slide can also list extra keys in its own `cites: ['moon_2022']` field.
+// ================================================================================
+
 export const REFERENCES: Record<string, { text: string; url?: string }> = {
   Allred_2025: { text: 'Allred et al., 2025', url: 'https://doi.org/10.1038/s41597-025-06160-9' },
   Moon_2022: { text: 'Moon et al., 2022', url: 'https://doi.org/10.1038/s41597-022-01570-5' },
   Zhu_2014: { text: 'Zhu et al., 2014', url: 'https://doi.org/10.1016/j.rse.2014.01.011' },
 };
-
-
-// TODO page for fun sites I like, like reviews. not quite blog level
-// list of tools I like
