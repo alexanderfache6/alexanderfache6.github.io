@@ -1,5 +1,5 @@
 ---
-import SocialIcons from "./SocialIcons.astro";
+import Icons from "./Icons.astro";
 import {
   CONNECT_TITLE,
   CONNECT_TEXT,
@@ -12,9 +12,7 @@ import {
   id="connect"
   class="snap-section relative flex flex-col items-center justify-center overflow-hidden px-5 pt-32 lg:pt-24 pb-10 text-center sm:px-8"
 >
-  <h2 class="text-5xl font-black text-accent sm:text-6xl">
-    {CONNECT_TITLE}
-  </h2>
+  <h2 class="text-5xl font-black text-accent sm:text-6xl">{CONNECT_TITLE}</h2>
 
   <!-- Row 1: same text size as the About Me paragraph -->
   <p class="mt-6 max-w-lg text-base leading-relaxed text-black/75">
@@ -33,6 +31,6 @@ import {
 
   <!-- Row 3: social icons -->
   <div class="mt-6">
-    <SocialIcons />
+    <Icons />
   </div>
 </section>

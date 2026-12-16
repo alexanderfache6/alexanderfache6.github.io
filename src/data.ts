@@ -24,6 +24,7 @@ export const NAV = [
   { label: 'Research', href: '#research' },
   { label: 'Industry', href: '#industry' },
   { label: 'Projects', href: '#projects' },
+  // TODO uncomment when ready
   // { label: 'Photography', href: '#photography' },
   { label: 'YouTube', href: '#youtube' },
   { label: 'Resume', href: '#resume' },
@@ -271,7 +272,8 @@ export const YOUTUBE_PLAYLIST: string[] = [
 // ================================================================================
 
 // TODO page for fun sites I like, like reviews. not quite blog level
-// list of tools I like
+
+// ================================================================================
 
 export const CONNECT_TITLE = 'Connect';
 export const CONNECT_TEXT = 'If you\'re interested in my work or just want to talk about satellite products and EO, please reach out on LinkedIn.';

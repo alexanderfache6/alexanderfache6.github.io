@@ -3,7 +3,7 @@
 // a title, a subtext line, then a carousel of text/image slides.
 import { Image, getImage } from "astro:assets";
 import { REFERENCES, type CarouselSlide } from "../data";
-import RefPill from "./RefPill.astro";
+import ReferencePill from "./ReferencePill.astro";
 
 interface Props {
   id: string; // anchor id, e.g. "research" (matches the nav link)
@@ -86,9 +86,7 @@ const slideCount = slides.length;
   class="snap-section relative flex flex-col overflow-hidden px-5 pt-32 lg:pt-24 pb-8 sm:px-8"
 >
   <div class="mx-auto w-full max-w-6xl">
-    <h2 class="text-5xl font-black text-accent sm:text-6xl">
-      {title}
-    </h2>
+    <h2 class="text-5xl font-black text-accent sm:text-6xl">{title}</h2>
     <p class="mt-3 max-w-xl text-base leading-relaxed text-black/70">
       {subtext}
     </p>
@@ -122,13 +120,17 @@ const slideCount = slides.length;
                     aria-hidden="true"
                     class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black"
                   ></span>
-                  <span class="min-h-6">{parts.map((p) =>
+                  <span class="min-h-6">
+                    {parts.map((p) =>
                       "num" in p ? (
-                        <sup class="ml-0.5 text-xs font-black text-accent-dark">{p.num}</sup>
+                        <sup class="ml-0.5 text-xs font-black text-accent-dark">
+                          {p.num}
+                        </sup>
                       ) : (
                         p.text
                       ),
-                    )}</span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -136,24 +138,21 @@ const slideCount = slides.length;
 
           {slide.type === "project" && (
             <div class="flex min-h-0 flex-1 flex-col gap-4">
-
               <!-- Title (and optional link) across the full width of the slide -->
               <div>
-                  <h3 class="text-2xl font-black text-black/80">
-                    {slide.title}
-                  </h3>
-                  {slide.link && (
-                    <a
-                      href={slide.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="pointer-events-none mt-1 inline-block text-sm font-bold text-accent-dark underline group-data-[active=true]/slide:pointer-events-auto"
-                    >
-                      {slide.linkText ||
-                        slide.link.replace(/^https?:\/\/(www\.)?/, "")}{" "}
-                      ↗
-                    </a>
-                  )}
+                <h3 class="text-2xl font-black text-black/80">{slide.title}</h3>
+                {slide.link && (
+                  <a
+                    href={slide.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pointer-events-none mt-1 inline-block text-sm font-bold text-accent-dark underline group-data-[active=true]/slide:pointer-events-auto"
+                  >
+                    {slide.linkText ||
+                      slide.link.replace(/^https?:\/\/(www\.)?/, "")}{" "}
+                    ↗
+                  </a>
+                )}
               </div>
               <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-6 md:grid-cols-2 md:grid-rows-none">
                 <!-- Left half: bullets -->
@@ -165,20 +164,27 @@ const slideCount = slides.length;
                           aria-hidden="true"
                           class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black"
                         />
-                        <span class="min-h-6">{parts.map((p) =>
-                      "num" in p ? (
-                        <sup class="ml-0.5 text-xs font-black text-accent-dark">{p.num}</sup>
-                      ) : (
-                        p.text
-                      ),
-                    )}</span>
+                        <span class="min-h-6">
+                          {parts.map((p) =>
+                            "num" in p ? (
+                              <sup class="ml-0.5 text-xs font-black text-accent-dark">
+                                {p.num}
+                              </sup>
+                            ) : (
+                              p.text
+                            ),
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <!-- Right half: image -->
-                <div data-image-cell class="flex h-36 items-center justify-center [contain:size] md:h-auto">
+                <div
+                  data-image-cell
+                  class="flex h-36 items-center justify-center [contain:size] md:h-auto"
+                >
                   {img ? (
                     <button
                       type="button"
@@ -221,7 +227,7 @@ const slideCount = slides.length;
                     </li>
                   ))}
                   {refs.map((r) => (
-                    <RefPill num={r.num} text={r.text} url={r.url} />
+                    <ReferencePill num={r.num} text={r.text} url={r.url} />
                   ))}
                 </ul>
               )}
@@ -229,7 +235,10 @@ const slideCount = slides.length;
           )}
 
           {slide.type === "image" && img && (
-            <div data-image-cell class="flex min-h-0 flex-1 items-center justify-center">
+            <div
+              data-image-cell
+              class="flex min-h-0 flex-1 items-center justify-center"
+            >
               <button
                 type="button"
                 data-expand
@@ -263,7 +272,7 @@ const slideCount = slides.length;
               aria-label="References"
             >
               {refs.map((r) => (
-                <RefPill num={r.num} text={r.text} url={r.url} />
+                <ReferencePill num={r.num} text={r.text} url={r.url} />
               ))}
             </ul>
           )}
@@ -315,9 +324,7 @@ const slideCount = slides.length;
       const slides = Array.from(
         track.querySelectorAll<HTMLElement>("[data-slide]"),
       );
-      const dots = Array.from(
-        root.querySelectorAll<HTMLElement>("[data-dot]"),
-      );
+      const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-dot]"));
       let active = 0;
 
       const setActive = (index: number) => {
@@ -368,18 +375,19 @@ const slideCount = slides.length;
 
       // Free height for images = slide height minus title row and tech/citation row.
       // That is the height of the image container, so publish it as --box-h.
-      root.querySelectorAll<HTMLElement>("[data-image-cell]").forEach((cell) => {
-        const publish = () =>
-          cell.style.setProperty("--box-h", cell.clientHeight + "px");
-        new ResizeObserver(publish).observe(cell);
-        publish();
-      });
+      root
+        .querySelectorAll<HTMLElement>("[data-image-cell]")
+        .forEach((cell) => {
+          const publish = () =>
+            cell.style.setProperty("--box-h", cell.clientHeight + "px");
+          new ResizeObserver(publish).observe(cell);
+          publish();
+        });
 
       // Click an image on the centered slide to expand it in the native dialog.
       const dialog = root.querySelector<HTMLDialogElement>("[data-dialog]");
-      const dialogImg = root.querySelector<HTMLImageElement>(
-        "[data-dialog-img]",
-      );
+      const dialogImg =
+        root.querySelector<HTMLImageElement>("[data-dialog-img]");
       if (dialog && dialogImg) {
         track.querySelectorAll<HTMLElement>("[data-expand]").forEach((btn) => {
           btn.addEventListener("click", () => {
